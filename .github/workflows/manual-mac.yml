@@ -1,0 +1,22 @@
+name: Manual Build - MacOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      treeish:
+        description: 'Branch, tag, or commit SHA to build'
+        required: true
+        type: string
+      ci_version:
+        description: 'Build version label'
+        required: false
+        default: 'pr-test'
+        type: string
+
+jobs:
+  build-mac:
+    uses: ./.github/workflows/build-win-mac.yml
+    with:
+      ci_version: ${{ inputs.ci_version }}
+      target_os: 'macos-26'
+      target_ref: ${{ inputs.treeish }}
